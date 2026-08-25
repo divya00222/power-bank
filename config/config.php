@@ -3,7 +3,7 @@
 session_start();
 
 define('APP_NAME', 'PowerEarn');
-define('APP_URL', 'http://localhost/power-earn'); // Change this in production
+define('APP_URL', ''); // Change this in production
 define('CURRENCY', '₹');
 
 // CSRF Protection

@@ -4,11 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node server.js",
+    "dev": "./php -S 0.0.0.0:3000",
     "build": "echo 'No build step required for PHP'",
-    "start": "node server.js"
-  },
-  "dependencies": {
-    "express": "^4.21.2"
+    "start": "./php -S 0.0.0.0:3000"
   }
 }
