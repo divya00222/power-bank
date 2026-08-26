@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://ais-dev-h6jb2zcsjv44dsdb2pv7ln-882945362811.asia-east1.run.app/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-h6jb2zcsjv44dsdb2pv7ln-882945362811.asia-east1.run.app/plans.php</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-h6jb2zcsjv44dsdb2pv7ln-882945362811.asia-east1.run.app/how-it-works.php</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-h6jb2zcsjv44dsdb2pv7ln-882945362811.asia-east1.run.app/about.php</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-h6jb2zcsjv44dsdb2pv7ln-882945362811.asia-east1.run.app/affiliate.php</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-h6jb2zcsjv44dsdb2pv7ln-882945362811.asia-east1.run.app/faq.php</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-h6jb2zcsjv44dsdb2pv7ln-882945362811.asia-east1.run.app/contact.php</loc>
+    <priority>0.5</priority>
+  </url>
+</urlset>

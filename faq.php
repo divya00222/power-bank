@@ -1,4 +1,8 @@
-<?php require_once 'includes/header.php'; ?>
+<?php 
+$pageTitle = "Frequently Asked Questions";
+$pageDesc = "Find answers to common questions about PowerEarn investments, withdrawals, and platform security.";
+require_once 'includes/header.php'; 
+?>
 
 <main class="page-main" style="padding: 80px 0; background: var(--very-light-blue);">
     <div class="container">

@@ -9,7 +9,7 @@ if (is_logged_in()) {
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
+    if (!verify_csrf($_POST['csrf_token'] ?? '')) {
         $error = "Invalid security token.";
     } else {
         $email = trim($_POST['email'] ?? '');

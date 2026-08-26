@@ -10,22 +10,26 @@ $balance = $user['balance'];
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $amount = floatval($_POST['amount'] ?? 0);
-    $gateway = $_POST['gateway'] ?? '';
-
-    $allowed_gateways = ['esewa', 'khalti', 'bank-transfer', 'card'];
-
-    if ($amount < 100) {
-        $error = "Minimum recharge amount is " . CURRENCY . "100.";
-    } elseif (!in_array($gateway, $allowed_gateways)) {
-        $error = "Please select a valid payment method.";
+    if (!verify_csrf($_POST['csrf_token'] ?? '')) {
+        $error = "Invalid security token.";
     } else {
-        // Create pending transaction
-        $stmt = $pdo->prepare("INSERT INTO transactions (user_id, type, amount, status, description) VALUES (?, 'deposit', ?, 'pending', ?)");
-        $stmt->execute([$_SESSION['user_id'], $amount, "Recharge via " . ucfirst(str_replace('-', ' ', $gateway))]);
-        $txn_id = $pdo->lastInsertId();
+        $amount = floatval($_POST['amount'] ?? 0);
+        $gateway = $_POST['gateway'] ?? '';
 
-        redirect("/payment/{$gateway}.php?txn_id={$txn_id}");
+        $allowed_gateways = ['esewa', 'khalti', 'bank-transfer', 'card'];
+
+        if ($amount < 100) {
+            $error = "Minimum recharge amount is " . CURRENCY . "100.";
+        } elseif (!in_array($gateway, $allowed_gateways)) {
+            $error = "Please select a valid payment method.";
+        } else {
+            // Create pending transaction
+            $stmt = $pdo->prepare("INSERT INTO transactions (user_id, type, amount, status, description) VALUES (?, 'deposit', ?, 'pending', ?)");
+            $stmt->execute([$_SESSION['user_id'], $amount, "Recharge via " . ucfirst(str_replace('-', ' ', $gateway))]);
+            $txn_id = $pdo->lastInsertId();
+
+            redirect("/payment/{$gateway}.php?txn_id={$txn_id}");
+        }
     }
 }
 ?>
@@ -123,6 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
 
     <form method="POST" action="">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
         <div style="margin-bottom: 32px;">
             <label style="display: block; font-weight: 600; color: var(--primary-navy); margin-bottom: 12px;">Select Amount</label>
             <div class="amount-grid">

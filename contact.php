@@ -27,6 +27,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+$pageTitle = "Contact Us";
+$pageDesc = "Have questions? Our support team is here to help. Get in touch with us via email or live support.";
 require_once 'includes/header.php'; 
 ?>
 

@@ -10,10 +10,15 @@ $current_page = basename($_SERVER['PHP_SELF']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= APP_NAME ?> - Power Bank Earning Platform</title>
+    <style>
+        html, body { overflow-x: hidden; width: 100%; position: relative; }
+    </style>
+    <title><?= (isset($pageTitle) ? $pageTitle . ' | ' : '') . APP_NAME ?></title>
+    <meta name="description" content="<?= $pageDesc ?? 'PowerEarn - The leading power bank sharing and earning platform. Invest in clean energy infrastructure and earn daily profits.' ?>">
+    <meta name="keywords" content="<?= $pageKeywords ?? 'power bank, passive income, earning platform, green energy investment, mobile battery rental' ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/style.css">
 </head>
 <body>
@@ -27,29 +32,11 @@ $current_page = basename($_SERVER['PHP_SELF']);
                 <span class="logo-slogan">Share Power, Earn More</span>
             </div>
             
-            <button class="menu-toggle" aria-label="Toggle Navigation">
+            <button class="menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
             </button>
 
-            <nav class="main-nav">
-                <a href="<?= APP_URL ?>/index.php" class="<?= $current_page == 'index.php' || $current_page == '' ? 'active' : '' ?>">Home</a>
-                <a href="<?= APP_URL ?>/plans.php" class="<?= $current_page == 'plans.php' ? 'active' : '' ?>">Plans</a>
-                <a href="<?= APP_URL ?>/how-it-works.php" class="<?= $current_page == 'how-it-works.php' ? 'active' : '' ?>">How It Works</a>
-                <a href="<?= APP_URL ?>/about.php" class="<?= $current_page == 'about.php' ? 'active' : '' ?>">About Us</a>
-                <a href="<?= APP_URL ?>/affiliate.php" class="<?= $current_page == 'affiliate.php' ? 'active' : '' ?>">Affiliate</a>
-                <a href="<?= APP_URL ?>/faq.php" class="<?= $current_page == 'faq.php' ? 'active' : '' ?>">FAQ</a>
-                <a href="<?= APP_URL ?>/contact.php" class="<?= $current_page == 'contact.php' ? 'active' : '' ?>">Contact</a>
-                
-                <!-- Mobile Auth Buttons (visible only on mobile via CSS) -->
-                <div class="mobile-auth">
-                    <?php if(is_logged_in()): ?>
-                        <a href="<?= APP_URL ?>/dashboard/index.php" class="btn btn-primary">Dashboard</a>
-                    <?php else: ?>
-                        <a href="<?= APP_URL ?>/login.php" class="btn btn-outline">Login</a>
-                        <a href="<?= APP_URL ?>/register.php" class="btn btn-accent">Sign Up</a>
-                    <?php endif; ?>
-                </div>
-            </nav>
+            <?php include __DIR__ . '/navbar.php'; ?>
 
             <div class="auth-buttons">
                 <?php if(is_logged_in()): ?>

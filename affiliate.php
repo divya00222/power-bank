@@ -1,4 +1,7 @@
-<?php require_once 'includes/header.php'; 
+<?php 
+$pageTitle = "Affiliate Program";
+$pageDesc = "Join our affiliate program and earn generous commissions by inviting your network to join PowerEarn.";
+require_once 'includes/header.php'; 
 // These would normally come from a settings table in DB
 $level1_percent = 10;
 $level2_percent = 3;

@@ -1,4 +1,8 @@
-<?php require_once 'includes/header.php'; ?>
+<?php 
+$pageTitle = "About Us";
+$pageDesc = "Learn more about PowerEarn, our mission to democratize clean energy infrastructure and provide sustainable income opportunities.";
+require_once 'includes/header.php'; 
+?>
 
 <main class="page-main" style="padding: 80px 0; background: var(--white);">
     <div class="container">

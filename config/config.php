@@ -6,21 +6,10 @@ define('APP_NAME', 'PowerEarn');
 define('APP_URL', ''); // Change this in production
 define('CURRENCY', '₹');
 
+require_once __DIR__ . '/../includes/functions.php';
+
 // CSRF Protection
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-}
-
-function verify_csrf_token($token) {
-    return hash_equals($_SESSION['csrf_token'], $token);
-}
-
-function redirect($path) {
-    header("Location: " . APP_URL . $path);
-    exit();
-}
-
-function is_logged_in() {
-    return isset($_SESSION['user_id']);
 }
 ?>

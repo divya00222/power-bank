@@ -1,6 +1,11 @@
 <?php
 require_once 'config/config.php';
 require_once 'config/database.php';
+
+$pageTitle = "Investment Plans";
+$pageDesc = "Browse our high-yield power bank investment plans. Start earning daily passive income with investments starting as low as ₹10.";
+$pageKeywords = "investment plans, passive income, daily profit, power bank investment, earning platform";
+
 require_once 'includes/header.php';
 
 // Fetch active plans from the database
@@ -14,7 +19,7 @@ try {
 ?>
 
 <main class="page-main" style="padding: 60px 0; background: var(--very-light-blue);">
-    <div class="container text-center">
+    <div class="container text-center reveal slide-up active">
         <h1 style="color: var(--primary-navy); margin-bottom: 20px; font-size: 36px;">Our Investment Plans</h1>
         <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 60px; font-size: 18px;">Choose a plan that matches your budget and earning goals.</p>
         
@@ -24,25 +29,20 @@ try {
 
         <div class="plans-grid">
             <?php foreach ($plans as $plan): ?>
-                <div class="plan-card">
+                <div class="plan-card reveal slide-up">
                     <div class="plan-badge">Hot</div>
-                    <div class="plan-image" style="height: 180px; background: var(--light-blue); border-radius: var(--radius-md); margin-bottom: 24px; display: flex; align-items: center; justify-content: center;">
+                    <div class="plan-image img-hover-zoom" style="height: 180px; background: var(--light-blue); border-radius: var(--radius-md); margin-bottom: 24px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
                         <?php if (!empty($plan['image'])): ?>
-                            <img src="<?= APP_URL ?>/uploads/<?= htmlspecialchars($plan['image']) ?>" alt="<?= htmlspecialchars($plan['name']) ?>" style="max-height: 140px; border-radius: var(--radius-sm);">
+                            <img src="<?= APP_URL ?>/uploads/<?= htmlspecialchars($plan['image']) ?>" alt="<?= htmlspecialchars($plan['name']) ?>" class="img-optimized" style="max-height: 140px; border-radius: var(--radius-sm);" loading="lazy">
                         <?php else: ?>
                             <?php
                                 // Default styling based on plan name for demo purposes
-                                $bg = 'var(--primary-navy)';
-                                $borderColor = 'var(--dark-navy)';
-                                if (stripos($plan['name'], 'Plus') !== false) {
-                                    $bg = 'var(--primary-blue)';
-                                }
+                                $defaultImage = 'assets/images/powerbanks/power-bank-pro.webp';
                                 if (stripos($plan['name'], 'Pro') !== false) {
-                                    $bg = 'var(--text-dark)';
-                                    $borderColor = '#333';
+                                    $defaultImage = 'assets/images/powerbanks/power-station-max.webp';
                                 }
                             ?>
-                            <div class="power-bank-sm" style="width: 60px; height: 120px; background: <?= $bg ?>; border-radius: 8px; border: 3px solid <?= $borderColor ?>;"></div>
+                            <img src="<?= $defaultImage ?>" alt="<?= htmlspecialchars($plan['name']) ?>" class="img-optimized" style="max-height: 140px;" loading="lazy">
                         <?php endif; ?>
                     </div>
                     <h3 style="font-size: 20px; color: var(--primary-navy); margin-bottom: 20px; text-align: center;"><?= htmlspecialchars($plan['name']) ?></h3>

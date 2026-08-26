@@ -13,7 +13,7 @@ $success = '';
 $ref_code = isset($_GET['ref']) ? htmlspecialchars(trim($_GET['ref'])) : '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
+    if (!verify_csrf($_POST['csrf_token'] ?? '')) {
         $error = "Invalid security token.";
     } else {
         $name = trim($_POST['name'] ?? '');
